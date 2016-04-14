@@ -26,16 +26,63 @@ This guide only focuses on incompatible changes. For a complete list of all chan
 
 ## Query parameters
 
-- Some parameters have been renamed to match the name of the [REST API](https://www.algolia.com/doc/rest).
+### Overview
 
-- The type of some parameters has changed for better type safety.
+First of all, the `Query` class now provides **low-level methods to access any parameter** (even not implemented yet) in an untyped fashion: use the `get(String)`/`set(String, String)` methods. *You should therefore no longer be blocked by missing parameters.*
 
-- For parameters taking a list of strings, arrays (`String[]`) are now used instead of lists (`List<String>`), making it possible to leverage **variable arguments**.
+The class has undergone quite a few changes, with the following goals:
 
-- Enum values have been renamed to better match those in the [REST API](https://www.algolia.com/doc/rest).
+1. Bring it in line with the [REST API](https://www.algolia.com/doc/rest). This implies renaming parameters, adding missing parameters or (in some rare cases) removing them.
+
+2. Honor the essentially optional nature of all query parameters. A null value is acceptable and is the default for all parameters, including primitive types, which are now represented by the corresponding boxed type (e.g. `Integer` for `int`).
+
+3. Provide adequate types:
+
+    - For parameters taking a list of strings, arrays (`String[]`) are now used instead of lists (`List<String>`), making it possible to leverage **variable arguments**.
+
+    - Enum values have been renamed to better match those in the [REST API](https://www.algolia.com/doc/rest).
+
+    - When an adequate type could not be found without a huge overhead, the corresponding parameter has been removed. Note that *the low-level accessors can still be used to access those parameters*.
+
+4. Consistent naming convention: accessors to parameter `fooBar` are now named `getFooBar()` and `setFooBar()`.
 
 
-NOTE: All parameters from the [REST API](https://www.algolia.com/doc/rest) are now supported. If you think one is missing, please feel free to create a GitHub issue. Then, you may use the `Query.set()` low-level method to set the parameter as a raw string until the missing parameter is implemented.
+### Detailed changes
+
+- `analyticsTags` is now typed `String[]` (variable arguments allowed).
+- `aroundLatitudeLongitude()` has been renamed to `setAroundLatLng()` and is now typed `LatLng`. Also, the overloaded flavors accepting a radius and a precision have been removed; use the individual setters instead.
+- `aroundLatitudeLongitudeViaIP()` has been renamed to `setAroundLatLngViaIP()`. Also, the overloaded flavors accepting a radius and a precision have been removed; use the individual setters instead.
+- `attributesToHighlight` is now exclusively typed `String[]` (variable arguments allowed).
+- `attributesToRetrieve` is now exclusively typed `String[]` (variable arguments allowed).
+- `attributesToSnippet` is now exclusively typed `String[]` (variable arguments allowed).
+- `enableAvancedSyntax()` has been renamed to `setAdvancedSyntax()`.
+- `enableAnalytics()` has been renamed to `setAnalytics()`.
+- `enableDistinct()` has been renamed to `setDistinct()` and is now exclusively typed `Integer`.
+- `enableRemoveStopWords()` has been renamed to `setRemoveStopWords()`.
+- `enableReplaceSynonymsInHighlight()` has been renamed to `setReplaceSynonymsInHighlight()`.
+- `enableSynonyms()` has been renamed to `setSynonyms()`.
+- `enableTyposOnNumericTokens()` has been renamed to `setAllowTyposOnNumericTokens()`.
+- `enableTypoTolerance()` has been renamed to `setTypoTolerance()` and is now enum-typed.
+- `getRankingInfo()` has been renamed to `setGetRankingInfo()`.
+- `ignorePlural()` has been renamed to `setIgnorePlurals()`.
+- `insideBoundingBox()` has been renamed to `setInsideBoundingBox()` and is now typed `GeoRect[]` (variable arguments allowed).
+- `insidePolygon()` has been renamed to `setInsidePolygon()` and is now typed `LatLng[]` (variable arguments allowed).
+- `removeWordsIfNoResult()` has been renamed `setRemoveWordsIfNoResult()`.
+- `restrictSearchableAttributes()` has been renamed to `setRestrictSearchableAttributes()`.
+- `restrictSearchableAttributes` is now typed `String[]` (variable arguments allowed).
+- `setFacets()` is now exclusively typed `String[]` (variable arguments allowed).
+- `setFacetFilters()` is now exclusively typed `JSONArray`, using the same JSON notation as the REST API.
+- `setFilters()` has been removed because it cannot be adequately typed (see above).
+- `setMaxNumberOfFacets()` has been renamed to `setMaxValuesPerFacet()`.
+- `setHighlightingTags()` has been removed. Use the individual setters instead.
+- `setMinWordSizeToAllowOneTypo()` has been renamed to `setMinWordSizefor1Typo()`.
+- `setMinWordSizeToAllowTwoTypos()`  has been renamed to `setMinWordSizefor2Typos()`.
+- `setNbHitsPerPage()` has been removed. Use `setHitsPerPage()` instead.
+- `setNumericFilters()` has been removed because it cannot be adequately typed (see above).
+- `setOptionalWords()` is now exclusively typed `String[]` (variable arguments allowed).
+- `setQueryString()` has been renamed to `setQuery()`.
+- `setSimilarQueryString()` has been removed.
+- `setTagFilters()` is now typed `JSONArray`, using the same JSON notation as the REST API.
 
 
 ## Miscellaneous
