@@ -42,8 +42,6 @@ The class has undergone quite a few changes, with the following goals:
 
     - Enum values have been renamed to better match those in the [REST API](https://www.algolia.com/doc/rest).
 
-    - When an adequate type could not be found without a huge overhead, the corresponding parameter has been removed. Note that *the low-level accessors can still be used to access those parameters*.
-
 4. Consistent naming convention: accessors to parameter `fooBar` are now named `getFooBar()` and `setFooBar()`.
 
 
@@ -72,13 +70,12 @@ The class has undergone quite a few changes, with the following goals:
 - `restrictSearchableAttributes` is now typed `String[]` (variable arguments allowed).
 - `setFacets()` is now exclusively typed `String[]` (variable arguments allowed).
 - `setFacetFilters()` is now exclusively typed `JSONArray`, using the same JSON notation as the REST API.
-- `setFilters()` has been removed because it cannot be adequately typed (see above).
 - `setMaxNumberOfFacets()` has been renamed to `setMaxValuesPerFacet()`.
 - `setHighlightingTags()` has been removed. Use the individual setters instead.
 - `setMinWordSizeToAllowOneTypo()` has been renamed to `setMinWordSizefor1Typo()`.
 - `setMinWordSizeToAllowTwoTypos()`  has been renamed to `setMinWordSizefor2Typos()`.
 - `setNbHitsPerPage()` has been removed. Use `setHitsPerPage()` instead.
-- `setNumericFilters()` has been removed because it cannot be adequately typed (see above).
+- `setNumericFilters()` is now typed `JSONArray`, using the same JSON notation as the REST API.
 - `setOptionalWords()` is now exclusively typed `String[]` (variable arguments allowed).
 - `setQueryString()` has been renamed to `setQuery()`.
 - `setSimilarQueryString()` has been removed.
